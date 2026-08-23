@@ -27,7 +27,7 @@
       color: var(--ink);
       background:
         linear-gradient(135deg, rgba(235, 252, 251, .38), rgba(236, 249, 252, .62)),
-        url("assets/eruv-city-bg.png") center / cover fixed;
+        url("assets/eruv-city-bg.webp") center / cover fixed;
       font-family: "Segoe UI", "Noto Sans Hebrew", Arial, sans-serif;
       overflow-x: hidden;
     }
@@ -1010,17 +1010,31 @@
     }
 
     .dot {
-      width: 9px;
-      height: 9px;
+      position: relative;
+      width: 18px;
+      height: 44px;
       padding: 0;
       border: 0;
-      border-radius: 99px;
-      background: rgba(23, 59, 58, .2);
+      background: transparent;
       cursor: pointer;
       transition: width .25s ease, background .25s ease;
     }
 
-    .dot.active { width: 30px; background: var(--green); }
+    .dot::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      background: rgba(23, 59, 58, .2);
+      border-radius: 99px;
+      transform: translate(-50%, -50%);
+      transition: width .25s ease, background .25s ease;
+    }
+
+    .dot.active { width: 34px; background: transparent; }
+    .dot.active::after { width: 30px; background: var(--green); }
 
     .nav-button {
       min-width: 116px;
@@ -1123,15 +1137,32 @@
       backdrop-filter: blur(10px);
     }
 
-    .dot { background: rgba(8, 92, 105, .24); }
-    .dot.active { background: var(--coral); }
+    .dot::after { background: rgba(8, 92, 105, .24); }
+    .dot.active { background: transparent; }
+    .dot.active::after { background: var(--coral); }
+
+    .nav-button,
+    .journey-start,
+    .source-sheet-download,
+    .visual-guide-link,
+    .required-item,
+    .rimon-file,
+    .topic-tests,
+    .test-file,
+    .short-summary,
+    .whatsapp-button,
+    .all-signs summary,
+    .rimon-materials summary {
+      min-height: 44px;
+    }
 
     .whatsapp-button {
       background: linear-gradient(135deg, #28a968, #16834f);
     }
 
     @media (max-width: 760px) {
-      .app { width: min(100% - 20px, 620px); padding-top: 20px; }
+      body { background-attachment: scroll; background-position: center top; }
+      .app { width: min(100% - 20px, 620px); padding-top: 20px; padding-bottom: 96px; }
       main, .screen { min-height: 650px; }
       .screen { padding: 28px 20px; align-content: start; }
       .lead { margin-top: 58px; }
@@ -1144,9 +1175,82 @@
       .detail-card, .range-card { padding: 21px; }
       .range-list li { align-items: center; }
       .exam-card { padding: 17px; }
-      footer { grid-template-columns: auto 1fr auto; }
+      footer {
+        position: fixed;
+        z-index: 30;
+        right: 10px;
+        bottom: 8px;
+        left: 10px;
+        grid-template-columns: auto 1fr auto;
+        padding: 7px 10px;
+        background: rgba(247, 253, 253, .9);
+        border: 1px solid rgba(255, 255, 255, .88);
+        border-radius: 999px;
+        box-shadow: 0 12px 34px rgba(3, 62, 76, .2);
+        backdrop-filter: blur(16px);
+      }
       .nav-button { min-width: 88px; padding-inline: 16px; }
       .step-label { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .app {
+        width: calc(100% - 12px);
+        padding-top: 7px;
+        padding-bottom: 90px;
+        gap: 9px;
+      }
+
+      header { padding: 10px 13px; border-radius: 14px; }
+      .brand h1 { font-size: 1.18rem; }
+      .brand p { margin-top: 3px; font-size: .75rem; }
+      main { border-radius: 18px; }
+      main, .screen { min-height: calc(100svh - 116px); }
+      .screen { padding: 24px 14px; }
+      .lead { margin-top: 24px; margin-bottom: 25px; font-size: 1.85rem; }
+      .section-title { margin-bottom: 20px; font-size: 1.7rem; }
+      .welcome-title { font-size: 2.35rem; }
+      .welcome-subtitle { margin: 14px 0 28px; }
+
+      .gateway-card { min-height: 138px; padding: 20px; }
+      .topic-card { grid-template-rows: 170px auto; }
+      .topic-copy { padding: 16px 18px 18px; }
+      .topic-card h2 { font-size: 1.65rem; }
+      .detail-card, .range-card, .sign-group, .rimon-group { padding: 17px; }
+
+      .test-grid { grid-template-columns: 1fr; }
+      .test-file { min-height: 72px; }
+      .required-item {
+        grid-template-columns: 52px minmax(0, 1fr);
+        gap: 12px;
+        padding: 14px;
+      }
+      .required-item .download-cue { display: none; }
+      .required-item .sign { min-height: 44px; font-size: 1rem; }
+      .required-item h3,
+      .required-item p,
+      .test-file strong { overflow-wrap: anywhere; }
+
+      .topic-tests,
+      .visual-guide-link,
+      .short-summary { grid-template-columns: auto minmax(0, 1fr); }
+      .topic-tests > .download-cue,
+      .visual-guide-link > .open-cue,
+      .short-summary > .download-cue { display: none; }
+
+      .source-sheet-download { width: 100%; justify-content: center; text-align: center; }
+      .range-list li { flex-direction: column; align-items: flex-start; gap: 7px; }
+      .range { align-self: flex-start; }
+      .all-signs-content, .rimon-content { padding: 14px; }
+      .primary-material-label { align-items: flex-start; flex-direction: column; gap: 3px; }
+
+      footer {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        border-radius: 18px;
+      }
+      footer .progress { display: none; }
+      .nav-button { width: 100%; min-width: 0; padding: 11px 13px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1219,14 +1323,14 @@
           </h2>
           <div class="two-topics">
             <article class="topic-card" data-number="א">
-              <img class="topic-visual" src="assets/shabbat-domains-eruv-v2.png" alt="יישוב המוקף בקו עירוב המחובר לעמודים" loading="eager">
+              <img class="topic-visual" src="assets/shabbat-domains-eruv.webp" alt="יישוב המוקף בקו עירוב המחובר לעמודים" width="981" height="552" loading="lazy" decoding="async">
               <div class="topic-copy">
                 <h2>מלאכת הוצאה</h2>
                 <p>רשויות, העברה ועירוב</p>
               </div>
             </article>
             <article class="topic-card" data-number="ב">
-              <img class="topic-visual" src="assets/shabbat-techum.png" alt="יישוב שמסביבו טבעות מדידה המציגות את תחום ההליכה בשבת" loading="eager">
+              <img class="topic-visual" src="assets/shabbat-techum.webp" alt="יישוב שמסביבו טבעות מדידה המציגות את תחום ההליכה בשבת" width="1100" height="619" loading="lazy" decoding="async">
               <div class="topic-copy">
                 <h2>איסור תחומין</h2>
                 <p>גבול השביתה ועירוב תחומין</p>
