@@ -549,7 +549,7 @@
 
     .required-item {
       display: grid;
-      grid-template-columns: 64px 1fr auto;
+      grid-template-columns: 84px 1fr auto;
       align-items: start;
       gap: 16px;
       padding: 17px 18px;
@@ -589,6 +589,8 @@
       font-size: 1.2rem;
       font-weight: 800;
     }
+
+    .required-item .sign.multi { font-size: .93rem; white-space: nowrap; }
 
     .required-item h3 {
       margin: 1px 0 4px;
@@ -704,6 +706,73 @@
     .primary-material-label span {
       color: var(--muted);
       font-size: .78rem;
+    }
+
+    .materials-section {
+      margin-top: 13px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .58);
+      overflow: hidden;
+    }
+
+    .materials-section summary {
+      position: relative;
+      min-height: 58px;
+      padding: 17px 58px 17px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+
+    .materials-section summary::-webkit-details-marker { display: none; }
+
+    .materials-section summary::before {
+      content: "+";
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--green);
+      border-radius: 50%;
+      font-size: 1.35rem;
+      font-weight: 400;
+      line-height: 1;
+      transform: translateY(-50%);
+    }
+
+    .materials-section[open] summary::before { content: "−"; }
+    .materials-section summary small { color: var(--muted); font-size: .74rem; font-weight: 600; }
+    .materials-content { padding: 18px; }
+
+    .sources-section summary { background: linear-gradient(135deg, #def5f4, #edfafa); }
+    .own-section { border-color: rgba(8, 126, 134, .3); }
+    .own-section summary { color: var(--green); background: linear-gradient(135deg, #ccefeb, #e7f8f6); }
+    .own-section summary::before { background: linear-gradient(145deg, #0999a0, #066c78); }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .support-grid .source-sheet-download,
+    .support-grid .visual-guide-link { width: auto; margin: 0; }
+
+    .own-intro {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: .84rem;
     }
 
     .rimon-materials {
@@ -1166,7 +1235,7 @@
       main, .screen { min-height: 650px; }
       .screen { padding: 28px 20px; align-content: start; }
       .lead { margin-top: 58px; }
-      .two-topics, .detail-grid, .range-grid, .exam-grid, .required-list, .sign-groups, .rimon-groups, .gateway-grid { grid-template-columns: 1fr; }
+      .two-topics, .detail-grid, .range-grid, .exam-grid, .required-list, .sign-groups, .rimon-groups, .gateway-grid, .support-grid { grid-template-columns: 1fr; }
       .gateway-card { min-height: 150px; }
       .test-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .topic-tests { grid-template-columns: auto 1fr; }
@@ -1221,7 +1290,7 @@
       .test-grid { grid-template-columns: 1fr; }
       .test-file { min-height: 72px; }
       .required-item {
-        grid-template-columns: 52px minmax(0, 1fr);
+        grid-template-columns: 74px minmax(0, 1fr);
         gap: 12px;
         padding: 14px;
       }
@@ -1241,7 +1310,7 @@
       .source-sheet-download { width: 100%; justify-content: center; text-align: center; }
       .range-list li { flex-direction: column; align-items: flex-start; gap: 7px; }
       .range { align-self: flex-start; }
-      .all-signs-content, .rimon-content { padding: 14px; }
+      .all-signs-content, .rimon-content, .materials-content { padding: 14px; }
       .primary-material-label { align-items: flex-start; flex-direction: column; gap: 3px; }
 
       footer {
@@ -1487,118 +1556,111 @@
 
       <section class="screen" aria-labelledby="required-title">
         <div>
-          <p class="eyebrow">עשרת סימני החובה — מקרוב</p>
-          <h2 class="section-title" id="required-title">מה לומדים בכל סימן?</h2>
-          <p class="download-note">לחיצה על כרטיס מורידה את קובץ הסוגיה המתאים.</p>
-          <a class="source-sheet-download" href="דפי מקורות/דפי מקורות - הרב אלישע אבינר.docx" download>
-            <span aria-hidden="true">▤</span>
-            <span>דפי מקורות — הרב אלישע אבינר</span>
-            <span aria-hidden="true">⇩</span>
-          </a>
-          <a class="visual-guide-link" href="פירוש חי עירובין.pdf" target="_blank" rel="noopener">
-            <span class="visual-guide-icon" aria-hidden="true">▧</span>
-            <div>
-              <h3>עזר חזותי — פירוש חי עירובין</h3>
-              <p>המחשות ותמונות עזר להבנת המבנים, הרשויות והמחיצות במסכת עירובין.</p>
-            </div>
-            <span class="open-cue" aria-hidden="true">↗</span>
-          </a>
-          <div class="primary-material-label">
-            <strong>סיכומי הסוגיות — הרב אפרים שרם</strong>
-            <span>חומר הלימוד המרכזי</span>
-          </div>
-          <div class="required-list">
-            <a class="required-item intro-item" href="סוגיות/א. מלאכת הוצאה.docx" download>
-              <span class="sign">מבוא</span>
-              <div>
-                <h3>מלאכת הוצאה ומאפייניה</h3>
-                <p>מקורות המלאכה, הגדרתה כ״מלאכה גרועה״ והיסודות המלווים את הסוגיות.</p>
-              </div>
-              <span class="download-cue" aria-hidden="true">⇩</span>
-            </a>
-            <a class="required-item" href="סוגיות/ב. רשויות  שבת.docx" download>
-              <span class="sign">שמ״ה</span>
-              <div>
-                <h3>ארבע רשויות שבת והגדרותיהן</h3>
-                <p>רשות היחיד, רשות הרבים, כרמלית ומקום פטור.</p>
-              </div>
-              <span class="download-cue" aria-hidden="true">⇩</span>
-            </a>
-            <a class="required-item" href="סוגיות/ג. מעבר בין רשויות.docx" download>
-              <span class="sign">שמ״ו</span>
-              <div>
-                <h3>העברה בין רשויות</h3>
-                <p>איסורי תורה ואיסורי דרבנן, ובכללם טלטול ארבע אמות ברשות הרבים.</p>
-              </div>
-              <span class="download-cue" aria-hidden="true">⇩</span>
-            </a>
-            <a class="required-item" href="סוגיות/ג. מעבר בין רשויות.docx" download>
-              <span class="sign">שמ״ז</span>
-              <div>
-                <h3>פעולת ההוצאה שנאסרה — עקירה והנחה</h3>
-                <p>מבנה מלאכת ההוצאה והאופנים שבהם מתחייבים מן התורה.</p>
-              </div>
-              <span class="download-cue" aria-hidden="true">⇩</span>
-            </a>
-            <a class="required-item" href="סוגיות/ג. מעבר בין רשויות.docx" download>
-              <span class="sign">שמ״ח</span>
-              <div>
-                <h3>עקירה והנחה — איסורי דרבנן</h3>
-                <p>ובכלל זה מי שהושיט בטעות את ידו ובה חפץ לרשות הרבים.</p>
-              </div>
-              <span class="download-cue" aria-hidden="true">⇩</span>
-            </a>
-            <a class="required-item" href="סוגיות/ד. טלטול ארבע אמות ברה''ר.docx" download>
-              <span class="sign">שמ״ט</span>
-              <div>
-                <h3>טלטול בארבע אמות ברשות הרבים</h3>
-                <p>גבולות הטלטול בתוך רשות הרבים עצמה.</p>
-              </div>
-              <span class="download-cue" aria-hidden="true">⇩</span>
-            </a>
-            <a class="required-item" href="סוגיות/ה. קרפף ודיניו.docx" download>
-              <span class="sign">שנ״ח</span>
-              <div>
-                <h3>חומרה ברשות היחיד — היקף לדירה</h3>
-                <p>הצורך שהרשות תהיה מוקפת לשם שימושי דירה.</p>
-              </div>
-              <span class="download-cue" aria-hidden="true">⇩</span>
-            </a>
-            <a class="required-item" href="סוגיות/ו. המחיצות ודיניהן.docx" download>
-              <span class="sign">שס״ב</span>
-              <div>
-                <h3>מחיצות המגדירות רשות היחיד</h3>
-                <p>הכללים שלפיהם מחיצה יוצרת ומגדירה את הרשות.</p>
-              </div>
-              <span class="download-cue" aria-hidden="true">⇩</span>
-            </a>
-            <a class="required-item" href="סוגיות/ז. עירוב חצרות.docx" download>
-              <span class="sign">שס״ו</span>
-              <div>
-                <h3>יצירת עירוב לבתים שבחצר</h3>
-                <p>עירוב חצרות המחבר את הדיירים לרשות משותפת אחת.</p>
-              </div>
-              <span class="download-cue" aria-hidden="true">⇩</span>
-            </a>
-            <a class="required-item" href="סוגיות/ח. מגורי גוי בחצר.docx" download>
-              <span class="sign">שפ״ב</span>
-              <div>
-                <h3>דיני ביטול רשות של גוי</h3>
-                <p>הדרך להתמודד עם רשותו של דייר גוי במקום העירוב.</p>
-              </div>
-              <span class="download-cue" aria-hidden="true">⇩</span>
-            </a>
-            <a class="required-item" href="סוגיות/ט. עירובי  תחומין.docx" download>
-              <span class="sign">ת״ח</span>
-              <div>
-                <h3>הנחת עירוב תחומין</h3>
-                <p>קביעת מקום השביתה שממנו נמדד תחום השבת.</p>
-              </div>
-              <span class="download-cue" aria-hidden="true">⇩</span>
-            </a>
-          </div>
+          <p class="eyebrow">חומרי הלימוד</p>
+          <h2 class="section-title" id="required-title">לומדים את הסוגיות</h2>
+          <p class="download-note">בחרו את סוג החומר הרצוי. לחיצה על כרטיס מורידה את הקובץ המתאים.</p>
 
-          <details class="rimon-materials">
+          <details class="materials-section sources-section">
+            <summary><span>דפי מקורות ועזרים חזותיים</span><small>2 קבצים</small></summary>
+            <div class="materials-content support-grid">
+              <a class="source-sheet-download" href="דפי מקורות/דפי מקורות - הרב אלישע אבינר.docx" download>
+                <span aria-hidden="true">▤</span>
+                <span>דפי מקורות — הרב אלישע אבינר</span>
+                <span aria-hidden="true">⇩</span>
+              </a>
+              <a class="visual-guide-link" href="פירוש חי עירובין.pdf" target="_blank" rel="noopener">
+                <span class="visual-guide-icon" aria-hidden="true">▧</span>
+                <div>
+                  <h3>עזר חזותי — פירוש חי עירובין</h3>
+                  <p>המחשות ותמונות עזר להבנת המבנים, הרשויות והמחיצות.</p>
+                </div>
+                <span class="open-cue" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </details>
+
+          <details class="materials-section own-section" open>
+            <summary><span>סיכומי הסוגיות — הרב אפרים שרם</span><small>9 קבצים · חומר הלימוד המרכזי</small></summary>
+            <div class="materials-content">
+              <p class="own-intro">תשעה סיכומים המסודרים לפי סוגיות, עם סימני השולחן ערוך המתאימים לכל סוגיה.</p>
+              <div class="required-list">
+                <a class="required-item intro-item" href="סוגיות/א. מלאכת הוצאה.docx" download>
+                  <span class="sign">מבוא</span>
+                  <div>
+                    <h3>מבוא למלאכת הוצאה</h3>
+                    <p>מקורות המלאכה, הגדרתה כ״מלאכה גרועה״ והיסודות המלווים את הסוגיות.</p>
+                  </div>
+                  <span class="download-cue" aria-hidden="true">⇩</span>
+                </a>
+                <a class="required-item" href="סוגיות/ב. רשויות  שבת.docx" download>
+                  <span class="sign">שמ״ה</span>
+                  <div>
+                    <h3>ארבע רשויות שבת</h3>
+                    <p>רשות היחיד, רשות הרבים, כרמלית ומקום פטור.</p>
+                  </div>
+                  <span class="download-cue" aria-hidden="true">⇩</span>
+                </a>
+                <a class="required-item" href="סוגיות/ג. מעבר בין רשויות.docx" download>
+                  <span class="sign multi">שמ״ו–שמ״ח</span>
+                  <div>
+                    <h3>מעבר בין רשויות</h3>
+                    <p>העברה בין הרשויות, עקירה והנחה — מדאורייתא ומדרבנן.</p>
+                  </div>
+                  <span class="download-cue" aria-hidden="true">⇩</span>
+                </a>
+                <a class="required-item" href="סוגיות/ד. טלטול ארבע אמות ברה''ר.docx" download>
+                  <span class="sign">שמ״ט</span>
+                  <div>
+                    <h3>טלטול ארבע אמות ברשות הרבים</h3>
+                    <p>גבולות הטלטול בתוך רשות הרבים עצמה.</p>
+                  </div>
+                  <span class="download-cue" aria-hidden="true">⇩</span>
+                </a>
+                <a class="required-item" href="סוגיות/ה. קרפף ודיניו.docx" download>
+                  <span class="sign">שנ״ח</span>
+                  <div>
+                    <h3>קרפף והיקף לדירה</h3>
+                    <p>רשות היחיד שאינה מוקפת לשם שימושי דירה ודיני תיקונה.</p>
+                  </div>
+                  <span class="download-cue" aria-hidden="true">⇩</span>
+                </a>
+                <a class="required-item" href="סוגיות/ו. המחיצות ודיניהן.docx" download>
+                  <span class="sign">שס״ב</span>
+                  <div>
+                    <h3>מחיצות</h3>
+                    <p>הכללים שלפיהם מחיצה יוצרת ומגדירה את רשות היחיד.</p>
+                  </div>
+                  <span class="download-cue" aria-hidden="true">⇩</span>
+                </a>
+                <a class="required-item" href="סוגיות/ז. עירוב חצרות.docx" download>
+                  <span class="sign">שס״ו</span>
+                  <div>
+                    <h3>עירוב חצרות</h3>
+                    <p>חיבור הדיירים והרשויות באמצעות עירוב משותף.</p>
+                  </div>
+                  <span class="download-cue" aria-hidden="true">⇩</span>
+                </a>
+                <a class="required-item" href="סוגיות/ח. מגורי גוי בחצר.docx" download>
+                  <span class="sign">שפ״ב</span>
+                  <div>
+                    <h3>מגורי גוי בחצר</h3>
+                    <p>השכרת רשותו של דייר גוי והאפשרות לערב בחצר.</p>
+                  </div>
+                  <span class="download-cue" aria-hidden="true">⇩</span>
+                </a>
+                <a class="required-item" href="סוגיות/ט. עירובי  תחומין.docx" download>
+                  <span class="sign">ת״ח</span>
+                  <div>
+                    <h3>עירובי תחומין</h3>
+                    <p>קביעת מקום השביתה שממנו נמדד תחום השבת.</p>
+                  </div>
+                  <span class="download-cue" aria-hidden="true">⇩</span>
+                </a>
+              </div>
+            </div>
+          </details>
+
+          <details class="materials-section rimon-materials">
             <summary>חומרי העמקה — סיכומי הרב רימון</summary>
             <div class="rimon-content">
               <p class="rimon-intro">סיכומים משלימים להעמקה ולחזרה. לחיצה על שם הסיכום מורידה את הקובץ.</p>
