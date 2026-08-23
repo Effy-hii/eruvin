@@ -1,0 +1,1684 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>מסע בהלכות עירובין — הרב אפרים שרם</title>
+  <style>
+    :root {
+      --ink: #103542;
+      --muted: #56727b;
+      --paper: #f8fdfd;
+      --cream: #dff5f5;
+      --green: #087e86;
+      --green-soft: #d8f4f1;
+      --gold: #f4a928;
+      --gold-soft: #fff0ce;
+      --coral: #ff746b;
+      --line: rgba(10, 81, 95, .15);
+      --shadow: 0 24px 70px rgba(3, 62, 76, .18);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(235, 252, 251, .38), rgba(236, 249, 252, .62)),
+        url("assets/eruv-city-bg.png") center / cover fixed;
+      font-family: "Segoe UI", "Noto Sans Hebrew", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(1, 67, 83, .1), transparent 22%, transparent 78%, rgba(1, 67, 83, .1));
+    }
+
+    .app {
+      position: relative;
+      width: min(1120px, calc(100% - 32px));
+      min-height: 100vh;
+      margin: auto;
+      padding: 34px 0 28px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 22px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 18px;
+      background: rgba(248, 253, 253, .78);
+      border: 1px solid rgba(255, 255, 255, .75);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(3, 62, 76, .1);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: "Segoe UI", "Noto Sans Hebrew", Arial, sans-serif;
+      font-size: clamp(1.45rem, 3vw, 2.15rem);
+      line-height: 1.1;
+      letter-spacing: -.025em;
+    }
+
+    .brand p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .step-label {
+      color: var(--muted);
+      font-size: .86rem;
+      white-space: nowrap;
+    }
+
+    main {
+      min-height: 590px;
+      position: relative;
+      background: rgba(247, 253, 253, .86);
+      border: 1px solid rgba(255, 255, 255, .78);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px) saturate(1.08);
+      overflow: hidden;
+    }
+
+    main::after {
+      display: none;
+    }
+
+    .screen {
+      display: none;
+      min-height: 590px;
+      padding: clamp(30px, 6vw, 72px);
+      align-content: center;
+    }
+
+    .screen.active {
+      display: grid;
+      animation: reveal .48s ease both;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .lead {
+      margin: 0 auto 38px;
+      max-width: 820px;
+      text-align: center;
+      font-family: "Noto Serif Hebrew", Georgia, serif;
+      font-size: clamp(1.8rem, 4vw, 3.5rem);
+      line-height: 1.2;
+      letter-spacing: -.035em;
+    }
+
+    .lead small {
+      display: block;
+      margin-top: 14px;
+      color: var(--muted);
+      font-family: "Noto Sans Hebrew", Arial, sans-serif;
+      font-size: clamp(.94rem, 2vw, 1.1rem);
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .two-topics,
+    .detail-grid,
+    .range-grid,
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .topic-card,
+    .detail-card,
+    .range-card,
+    .exam-card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .66);
+    }
+
+    .topic-card {
+      min-height: 320px;
+      padding: 0;
+      display: grid;
+      grid-template-rows: 205px auto;
+      overflow: hidden;
+    }
+
+    .topic-card::before {
+      content: attr(data-number);
+      position: absolute;
+      z-index: 2;
+      top: 14px;
+      left: 14px;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: rgba(6, 51, 64, .76);
+      border: 1px solid rgba(255, 255, 255, .55);
+      border-radius: 50%;
+      box-shadow: 0 6px 18px rgba(6, 51, 64, .24);
+      font-size: .9rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .topic-visual {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .topic-copy { padding: 20px 24px 22px; }
+
+    .topic-card:first-child { background: var(--green-soft); }
+    .topic-card:last-child { background: var(--gold-soft); }
+
+    .topic-card h2 {
+      margin: 0;
+      font-family: "Noto Serif Hebrew", Georgia, serif;
+      font-size: clamp(1.7rem, 4vw, 2.7rem);
+    }
+
+    .topic-card p { margin: 7px 0 0; color: var(--muted); }
+
+    .gateway-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .welcome-content {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .welcome-title {
+      margin: 0;
+      font-size: clamp(2.25rem, 6vw, 4.7rem);
+      line-height: 1.12;
+      letter-spacing: -.055em;
+    }
+
+    .welcome-subtitle {
+      margin: 18px 0 35px;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.4vw, 1.3rem);
+    }
+
+    .journey-start {
+      padding: 15px 27px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      background: linear-gradient(135deg, #07949b, #08707c);
+      border: 0;
+      border-radius: 999px;
+      box-shadow: 0 14px 30px rgba(8, 126, 134, .27);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .journey-start:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 19px 35px rgba(8, 126, 134, .32);
+    }
+
+    .journey-start:focus-visible {
+      outline: 3px solid rgba(244, 169, 40, .55);
+      outline-offset: 4px;
+    }
+
+    .gateway-card {
+      position: relative;
+      min-height: 210px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      color: var(--ink);
+      text-align: right;
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      font: inherit;
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .gateway-card:nth-child(1) { background: var(--green-soft); }
+    .gateway-card:nth-child(2) { background: #edf4ef; }
+    .gateway-card:nth-child(3) { background: var(--gold-soft); }
+
+    .gateway-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(29, 90, 84, .32);
+      box-shadow: 0 18px 38px rgba(29, 90, 84, .12);
+    }
+
+    .gateway-card:focus-visible {
+      outline: 3px solid rgba(196, 138, 45, .48);
+      outline-offset: 4px;
+    }
+
+    .gateway-number {
+      color: rgba(23, 59, 58, .28);
+      font-family: Georgia, serif;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .gateway-card h3 {
+      margin: 0 0 8px;
+      font-family: "Noto Serif Hebrew", Georgia, serif;
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+    }
+
+    .gateway-card p { margin: 0; color: var(--muted); line-height: 1.55; }
+
+    .gateway-arrow {
+      position: absolute;
+      left: 20px;
+      bottom: 18px;
+      color: var(--green);
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .section-title {
+      margin: 0 0 28px;
+      font-family: "Noto Serif Hebrew", Georgia, serif;
+      font-size: clamp(1.65rem, 3.4vw, 2.55rem);
+      line-height: 1.2;
+    }
+
+    .detail-card,
+    .range-card { padding: 26px 28px; }
+
+    .detail-card h3,
+    .range-card h3,
+    .exam-card h3 {
+      margin: 0 0 18px;
+      font-family: "Noto Serif Hebrew", Georgia, serif;
+      font-size: 1.45rem;
+    }
+
+    .detail-card:first-child h3,
+    .range-card:first-child h3 { color: var(--green); }
+
+    .detail-card:last-child h3,
+    .range-card:last-child h3 { color: #9b681d; }
+
+    .clean-list,
+    .range-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding: 13px 30px 13px 0;
+      border-top: 1px solid var(--line);
+      font-size: 1.04rem;
+    }
+
+    .clean-list li::before {
+      content: "";
+      position: absolute;
+      right: 2px;
+      top: 20px;
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+    }
+
+    .range-list li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 11px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .range-list li:first-child,
+    .clean-list li:first-child { border-top: 0; }
+
+    .range {
+      direction: rtl;
+      flex: 0 0 auto;
+      padding: 5px 10px;
+      color: var(--green);
+      background: var(--green-soft);
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: .93rem;
+    }
+
+    .supplement {
+      display: inline-block;
+      margin-right: 6px;
+      color: #986819;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+
+    .all-signs {
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .55);
+      overflow: hidden;
+    }
+
+    .all-signs summary {
+      position: relative;
+      padding: 18px 58px 18px 22px;
+      color: var(--ink);
+      background: var(--green-soft);
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+
+    .all-signs summary::-webkit-details-marker { display: none; }
+
+    .all-signs summary::before {
+      content: "+";
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--green);
+      font-size: 1.35rem;
+      font-weight: 400;
+      line-height: 1;
+      transform: translateY(-50%);
+    }
+
+    .all-signs[open] summary::before { content: "−"; }
+
+    .all-signs-content { padding: 22px; }
+
+    .list-legend {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .list-legend .required-chip { margin-inline: 4px; }
+
+    .sign-groups {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .sign-group {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper);
+    }
+
+    .sign-group h4 {
+      margin: 0 0 10px;
+      color: var(--green);
+      font-family: "Noto Serif Hebrew", Georgia, serif;
+      font-size: 1.08rem;
+    }
+
+    .full-sign-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .full-sign-list li {
+      padding: 8px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.45;
+    }
+
+    .full-sign-list li:first-child { border-top: 0; }
+
+    .sign-name {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .sign-name.required {
+      padding: 3px 7px;
+      color: white;
+      background: var(--green);
+      border-radius: 7px;
+    }
+
+    .required-chip {
+      display: inline-block;
+      padding: 2px 7px;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid rgba(29, 90, 84, .18);
+      border-radius: 99px;
+      font-size: .7rem;
+      font-weight: 800;
+    }
+
+    .exam-grid { gap: 14px; }
+
+    .exam-card {
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .exam-card h3 { margin: 0; font-size: 1.08rem; }
+
+    .simanim {
+      color: var(--green);
+      font-family: "Noto Serif Hebrew", Georgia, serif;
+      font-size: clamp(1.15rem, 2.8vw, 1.6rem);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .exam-note {
+      grid-column: 1 / -1;
+      margin: 8px 0 0;
+      padding: 16px 20px;
+      color: var(--muted);
+      background: var(--gold-soft);
+      border-radius: 16px;
+      text-align: center;
+      font-size: .92rem;
+    }
+
+    .required-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .required-item {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      align-items: start;
+      gap: 16px;
+      padding: 17px 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .7);
+      color: inherit;
+      text-decoration: none;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .required-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(29, 90, 84, .35);
+      box-shadow: 0 10px 26px rgba(29, 90, 84, .1);
+    }
+
+    .required-item:focus-visible {
+      outline: 3px solid rgba(196, 138, 45, .45);
+      outline-offset: 3px;
+    }
+
+    .required-item.intro-item {
+      grid-column: 1 / -1;
+      background: var(--gold-soft);
+    }
+
+    .required-item .sign {
+      display: grid;
+      place-items: center;
+      min-height: 48px;
+      padding: 6px;
+      color: white;
+      background: var(--green);
+      border-radius: 13px;
+      font-family: "Noto Serif Hebrew", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .required-item h3 {
+      margin: 1px 0 4px;
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+
+    .required-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.45;
+    }
+
+    .download-cue {
+      align-self: center;
+      color: var(--green);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .download-note {
+      margin: -18px 0 20px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .source-sheet-download {
+      width: fit-content;
+      margin: -4px 0 20px;
+      padding: 11px 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid rgba(29, 90, 84, .22);
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 800;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .source-sheet-download:hover {
+      transform: translateY(-2px);
+      background: #dbeadf;
+    }
+
+    .source-sheet-download:focus-visible {
+      outline: 3px solid rgba(196, 138, 45, .45);
+      outline-offset: 3px;
+    }
+
+    .visual-guide-link {
+      margin: -4px 0 20px;
+      padding: 15px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+      color: var(--ink);
+      background: linear-gradient(135deg, #e5f1f3, #f4faf9);
+      border: 1px solid rgba(29, 90, 84, .25);
+      border-radius: 15px;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .visual-guide-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(29, 90, 84, .1);
+    }
+
+    .visual-guide-link:focus-visible {
+      outline: 3px solid rgba(196, 138, 45, .45);
+      outline-offset: 3px;
+    }
+
+    .visual-guide-icon {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      color: white;
+      background: #377982;
+      border-radius: 12px;
+      font-size: 1.15rem;
+    }
+
+    .visual-guide-link h3 { margin: 0 0 3px; font-size: .98rem; }
+    .visual-guide-link p { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+
+    .open-cue {
+      color: #377982;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .primary-material-label {
+      margin: 0 0 14px;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--green);
+      background: rgba(229, 240, 233, .62);
+      border-right: 4px solid var(--green);
+      border-radius: 10px;
+    }
+
+    .primary-material-label span {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .rimon-materials {
+      margin-top: 18px;
+      border: 1px solid rgba(196, 138, 45, .3);
+      border-radius: 18px;
+      background: rgba(255, 248, 233, .58);
+      overflow: hidden;
+    }
+
+    .rimon-materials summary {
+      position: relative;
+      padding: 17px 58px 17px 20px;
+      color: #825515;
+      background: var(--gold-soft);
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+
+    .rimon-materials summary::-webkit-details-marker { display: none; }
+
+    .rimon-materials summary::before {
+      content: "+";
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--gold);
+      border-radius: 50%;
+      font-size: 1.35rem;
+      font-weight: 400;
+      line-height: 1;
+      transform: translateY(-50%);
+    }
+
+    .rimon-materials[open] summary::before { content: "−"; }
+
+    .rimon-content { padding: 20px; }
+
+    .rimon-intro {
+      margin: 0 0 15px;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .rimon-groups {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rimon-group {
+      padding: 15px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .rimon-group h4 {
+      margin: 0 0 9px;
+      color: #825515;
+      font-size: .94rem;
+    }
+
+    .rimon-files {
+      display: grid;
+      gap: 6px;
+    }
+
+    .rimon-file {
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--ink);
+      background: rgba(247, 234, 208, .42);
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: .8rem;
+      transition: background .2s ease;
+    }
+
+    .rimon-file:hover { background: var(--gold-soft); }
+    .rimon-file::after { content: "⇩"; color: var(--gold); font-weight: 800; }
+
+    .tests-layout {
+      display: grid;
+      gap: 16px;
+    }
+
+    .topic-tests {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 18px;
+      padding: 23px 25px;
+      color: var(--ink);
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--gold-soft), #fff8e9);
+      border: 2px solid rgba(196, 138, 45, .45);
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(196, 138, 45, .12);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .topic-tests:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(196, 138, 45, .18);
+    }
+
+    .topic-tests:focus-visible,
+    .test-file:focus-visible {
+      outline: 3px solid rgba(196, 138, 45, .5);
+      outline-offset: 3px;
+    }
+
+    .featured-icon {
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      color: white;
+      background: var(--gold);
+      border-radius: 15px;
+      font-size: 1.45rem;
+    }
+
+    .topic-tests h3 { margin: 0 0 4px; font-size: 1.15rem; }
+    .topic-tests p { margin: 0; color: var(--muted); font-size: .88rem; }
+
+    .featured-label {
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      padding: 4px 10px;
+      color: white;
+      background: var(--gold);
+      border-radius: 99px;
+      font-size: .7rem;
+      font-weight: 800;
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .test-file {
+      min-height: 92px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+
+    .test-file:hover { transform: translateY(-2px); border-color: rgba(29, 90, 84, .35); }
+
+    .test-file strong { font-size: .96rem; }
+
+    .file-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: .7rem;
+      font-weight: 700;
+    }
+
+    .short-summary {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      color: var(--ink);
+      text-decoration: none;
+      background: var(--green-soft);
+      border: 1px solid rgba(29, 90, 84, .25);
+      border-radius: 17px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .short-summary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(29, 90, 84, .1);
+    }
+
+    .short-summary:focus-visible {
+      outline: 3px solid rgba(196, 138, 45, .45);
+      outline-offset: 3px;
+    }
+
+    .summary-icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      color: white;
+      background: var(--green);
+      border-radius: 13px;
+      font-size: 1.25rem;
+    }
+
+    .short-summary h3 { margin: 0 0 4px; font-size: 1.02rem; }
+    .short-summary p { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.45; }
+
+    .closing-content {
+      max-width: 790px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .closing-blessing {
+      margin: 0 0 12px;
+      font-family: "Noto Serif Hebrew", Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      line-height: 1.2;
+      letter-spacing: -.04em;
+    }
+
+    .closing-signature {
+      margin: 0 0 42px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .closing-invite {
+      margin: 0 auto 22px;
+      max-width: 570px;
+      font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+      line-height: 1.55;
+    }
+
+    .contact-phone {
+      margin: -8px 0 14px;
+      color: var(--green);
+      direction: ltr;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+
+    .whatsapp-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 14px 23px;
+      color: white;
+      background: #208b57;
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(32, 139, 87, .22);
+      text-decoration: none;
+      font-weight: 800;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .whatsapp-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 17px 32px rgba(32, 139, 87, .28);
+    }
+
+    .whatsapp-button:focus-visible {
+      outline: 3px solid rgba(196, 138, 45, .5);
+      outline-offset: 4px;
+    }
+
+    .whatsapp-icon {
+      display: grid;
+      place-items: center;
+      width: 25px;
+      height: 25px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      font-size: .78rem;
+    }
+
+    footer {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .progress {
+      display: flex;
+      gap: 8px;
+      justify-self: center;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 0;
+      border-radius: 99px;
+      background: rgba(23, 59, 58, .2);
+      cursor: pointer;
+      transition: width .25s ease, background .25s ease;
+    }
+
+    .dot.active { width: 30px; background: var(--green); }
+
+    .nav-button {
+      min-width: 116px;
+      padding: 13px 23px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(255, 253, 247, .72);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, color .2s ease;
+    }
+
+    .nav-button:hover { transform: translateY(-2px); }
+    .nav-button.primary { justify-self: end; color: white; background: var(--green); border-color: var(--green); }
+    .nav-button.back { justify-self: start; }
+    .nav-button:disabled { opacity: 0; pointer-events: none; }
+
+    /* Fresh visual system */
+    body h1,
+    body h2,
+    body h3,
+    body h4,
+    body .simanim,
+    body .required-item .sign {
+      font-family: "Segoe UI", "Noto Sans Hebrew", Arial, sans-serif;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      margin-inline: auto;
+      padding: 6px 11px;
+      color: #08727a;
+      background: rgba(216, 244, 241, .9);
+      border-radius: 999px;
+      letter-spacing: .08em;
+    }
+
+    .section-title { letter-spacing: -.025em; }
+
+    .topic-card,
+    .detail-card,
+    .range-card,
+    .exam-card,
+    .required-item,
+    .sign-group,
+    .test-file {
+      border-color: rgba(255, 255, 255, .82);
+      box-shadow: 0 10px 26px rgba(3, 62, 76, .07);
+    }
+
+    .gateway-card:nth-child(1) {
+      background: linear-gradient(145deg, rgba(165, 239, 235, .96), rgba(222, 249, 246, .94));
+    }
+
+    .gateway-card:nth-child(2) {
+      background: linear-gradient(145deg, rgba(255, 190, 181, .92), rgba(255, 236, 228, .94));
+    }
+
+    .gateway-card:nth-child(3) {
+      background: linear-gradient(145deg, rgba(255, 215, 126, .94), rgba(255, 244, 207, .95));
+    }
+
+    .gateway-card:nth-child(2) .gateway-arrow { color: #c94e48; }
+    .gateway-card:nth-child(3) .gateway-arrow { color: #9a6511; }
+
+    .topic-card:first-child {
+      background: linear-gradient(145deg, #c3f1ed, #e5faf7);
+    }
+
+    .topic-card:last-child {
+      background: linear-gradient(145deg, #ffd58b, #fff2ce);
+    }
+
+    .required-item .sign,
+    .featured-icon,
+    .summary-icon {
+      background: linear-gradient(145deg, #0999a0, #066c78);
+      box-shadow: 0 8px 18px rgba(8, 126, 134, .22);
+    }
+
+    .nav-button {
+      background: rgba(247, 253, 253, .82);
+      border-color: rgba(255, 255, 255, .78);
+      box-shadow: 0 8px 22px rgba(3, 62, 76, .1);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-button.primary {
+      background: linear-gradient(135deg, #07949b, #08707c);
+      border-color: transparent;
+      box-shadow: 0 10px 24px rgba(8, 126, 134, .24);
+    }
+
+    .progress {
+      padding: 8px 12px;
+      background: rgba(247, 253, 253, .72);
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+    }
+
+    .dot { background: rgba(8, 92, 105, .24); }
+    .dot.active { background: var(--coral); }
+
+    .whatsapp-button {
+      background: linear-gradient(135deg, #28a968, #16834f);
+    }
+
+    @media (max-width: 760px) {
+      .app { width: min(100% - 20px, 620px); padding-top: 20px; }
+      main, .screen { min-height: 650px; }
+      .screen { padding: 28px 20px; align-content: start; }
+      .lead { margin-top: 58px; }
+      .two-topics, .detail-grid, .range-grid, .exam-grid, .required-list, .sign-groups, .rimon-groups, .gateway-grid { grid-template-columns: 1fr; }
+      .gateway-card { min-height: 150px; }
+      .test-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topic-tests { grid-template-columns: auto 1fr; }
+      .topic-tests > .download-cue { display: none; }
+      .topic-card { min-height: 145px; }
+      .detail-card, .range-card { padding: 21px; }
+      .range-list li { align-items: center; }
+      .exam-card { padding: 17px; }
+      footer { grid-template-columns: auto 1fr auto; }
+      .nav-button { min-width: 88px; padding-inline: 16px; }
+      .step-label { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>מסע בהלכות עירובין</h1>
+        <p>הרב אפרים שרם</p>
+      </div>
+      <div class="step-label" aria-live="polite">שלב <span id="current-step">1</span> מתוך 9</div>
+    </header>
+
+    <main>
+      <section class="screen active" aria-labelledby="welcome-title">
+        <div class="welcome-content">
+          <h2 class="welcome-title" id="welcome-title">ברוכים הבאים למסע בהלכות עירובין!</h2>
+          <p class="welcome-subtitle">כלי עזר למבחן מאת הרב אפרים שרם</p>
+          <button class="journey-start" type="button" data-go="1">
+            <span>לתחילת המסע</span>
+            <span aria-hidden="true">←</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen" aria-labelledby="gateway-title">
+        <div>
+          <p class="eyebrow">ברוכים הבאים</p>
+          <h2 class="lead" id="gateway-title">
+            שלושה שערים במסע
+          </h2>
+          <div class="gateway-grid">
+            <button class="gateway-card" type="button" data-go="2">
+              <span class="gateway-number">01</span>
+              <span>
+                <h3>מכירים</h3>
+                <p>מכירים את מבנה הלכות עירובין ואת מפת הסימנים.</p>
+              </span>
+              <span class="gateway-arrow" aria-hidden="true">←</span>
+            </button>
+            <button class="gateway-card" type="button" data-go="6">
+              <span class="gateway-number">02</span>
+              <span>
+                <h3>לומדים</h3>
+                <p>ניגשים לסוגיות, לדפי המקורות ולחומרי העזר.</p>
+              </span>
+              <span class="gateway-arrow" aria-hidden="true">←</span>
+            </button>
+            <button class="gateway-card" type="button" data-go="7">
+              <span class="gateway-number">03</span>
+              <span>
+                <h3>חוזרים</h3>
+                <p>מתרגלים בעזרת מבחנים, שאלות וסיכום קצר.</p>
+              </span>
+              <span class="gateway-arrow" aria-hidden="true">←</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" aria-labelledby="opening-title">
+        <div>
+          <p class="eyebrow">מפת החומר למבחן</p>
+          <h2 class="lead" id="opening-title">
+            המבחן עוסק בשני נושאים מרכזיים
+          </h2>
+          <div class="two-topics">
+            <article class="topic-card" data-number="א">
+              <img class="topic-visual" src="assets/shabbat-domains-eruv-v2.png" alt="יישוב המוקף בקו עירוב המחובר לעמודים" loading="eager">
+              <div class="topic-copy">
+                <h2>מלאכת הוצאה</h2>
+                <p>רשויות, העברה ועירוב</p>
+              </div>
+            </article>
+            <article class="topic-card" data-number="ב">
+              <img class="topic-visual" src="assets/shabbat-techum.png" alt="יישוב שמסביבו טבעות מדידה המציגות את תחום ההליכה בשבת" loading="eager">
+              <div class="topic-copy">
+                <h2>איסור תחומין</h2>
+                <p>גבול השביתה ועירוב תחומין</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" aria-labelledby="map-title">
+        <div>
+          <p class="eyebrow">מבט ראשון</p>
+          <h2 class="section-title" id="map-title">מה צריך להבין בכל נושא?</h2>
+          <div class="detail-grid">
+            <article class="detail-card">
+              <h3>מלאכת הוצאה</h3>
+              <ul class="clean-list">
+                <li>מהן רשויות השבת</li>
+                <li>מה אסור לעשות בין הרשויות</li>
+                <li>מה מותר לעשות בין הרשויות</li>
+                <li>כיצד ניתן לערב בין הרשויות</li>
+              </ul>
+            </article>
+            <article class="detail-card">
+              <h3>איסור תחומין</h3>
+              <ul class="clean-list">
+                <li>מהו איסור תחומין</li>
+                <li>כיצד ניתן לערב תחומין</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" aria-labelledby="ranges-title">
+        <div>
+          <p class="eyebrow">המפה המלאה</p>
+          <h2 class="section-title" id="ranges-title">הנושאים וטווחי הסימנים</h2>
+          <div class="range-grid">
+            <article class="range-card">
+              <h3>מלאכת הוצאה</h3>
+              <ul class="range-list">
+                <li><span>מהן רשויות השבת</span><span class="range">שמ״ה–שס״ה</span></li>
+                <li><span>מה אסור לעשות בין הרשויות</span><span class="range">שמ״ו–שמ״ט, שנ״ח</span></li>
+                <li><span>מה מותר לעשות בין הרשויות <small class="supplement">נושא משלים</small></span><span class="range">ש״א, ש״ג–ש״ה</span></li>
+                <li><span>כיצד ניתן לערב בין הרשויות</span><span class="range">שס״ו–שצ״ה</span></li>
+              </ul>
+            </article>
+            <article class="range-card">
+              <h3>איסור תחומין</h3>
+              <ul class="range-list">
+                <li><span>מהו איסור תחומין</span><span class="range">שצ״ו–ת״ז</span></li>
+                <li><span>כיצד ניתן לערב תחומין</span><span class="range">ת״ח–תט״ז</span></li>
+              </ul>
+            </article>
+          </div>
+
+          <details class="all-signs">
+            <summary>לצפייה ברשימת כל הסימנים</summary>
+            <div class="all-signs-content">
+              <p class="list-legend"><span class="required-chip">חובה למבחן</span> סימן המודגש בירוק הוא אחד מעשרת סימני החובה.</p>
+              <div class="sign-groups">
+                <section class="sign-group">
+                  <h4>נושא משלים — במה מותר לצאת</h4>
+                  <ul class="full-sign-list">
+                    <li><span class="sign-name">ש״א</span> — דברים שמותר ואסור לצאת בהם בשבת.</li>
+                    <li><span class="sign-name">ש״ג–ש״ה</span> — יציאה בתכשיטים, בחפצים ובדברים הנלווים לאדם ולבהמה.</li>
+                  </ul>
+                </section>
+
+                <section class="sign-group">
+                  <h4>רשויות שבת ומחיצות — שמ״ה–שס״ה</h4>
+                  <ul class="full-sign-list">
+                    <li><span class="sign-name required">שמ״ה</span> — ארבע רשויות שבת והגדרותיהן. <span class="required-chip">חובה</span></li>
+                    <li><span class="sign-name required">שמ״ו</span> — העברה בין הרשויות, מדאורייתא ומדרבנן. <span class="required-chip">חובה</span></li>
+                    <li><span class="sign-name required">שמ״ז</span> — עקירה והנחה; מבנה פעולת ההוצאה שנאסרה. <span class="required-chip">חובה</span></li>
+                    <li><span class="sign-name required">שמ״ח</span> — עקירה והנחה מדרבנן, והמושיט את ידו לרשות הרבים. <span class="required-chip">חובה</span></li>
+                    <li><span class="sign-name required">שמ״ט</span> — טלטול ארבע אמות ברשות הרבים. <span class="required-chip">חובה</span></li>
+                    <li><span class="sign-name">ש״נ–שנ״ב</span> — יישומים של הקשר בין הרשויות: הוצאת הראש, היד וקריאה בספר.</li>
+                    <li><span class="sign-name">שנ״ג–שנ״ו</span> — זיזים, בור ואשפה, גזוזטרה ואמת מים.</li>
+                    <li><span class="sign-name">שנ״ז</span> — חצר קטנה הסמוכה לרשות הרבים.</li>
+                    <li><span class="sign-name required">שנ״ח</span> — רשות היחיד המוקפת לצורך דירה. <span class="required-chip">חובה</span></li>
+                    <li><span class="sign-name">שנ״ט</span> — רחבה שאחורי הבתים.</li>
+                    <li><span class="sign-name">ש״ס</span> — מחיצות גרועות ומחיצות הנעשות לרבים.</li>
+                    <li><span class="sign-name">שס״א</span> — גג הסמוך לרשות הרבים.</li>
+                    <li><span class="sign-name required">שס״ב</span> — המחיצות המגדירות רשות היחיד. <span class="required-chip">חובה</span></li>
+                    <li><span class="sign-name">שס״ג–שס״ה</span> — דיני מבוי, לחי ומבוי שנפרץ.</li>
+                  </ul>
+                </section>
+
+                <section class="sign-group">
+                  <h4>עירובי חצרות — שס״ו–שצ״ה</h4>
+                  <ul class="full-sign-list">
+                    <li><span class="sign-name required">שס״ו</span> — יצירת עירוב לבתים שבחצר. <span class="required-chip">חובה</span></li>
+                    <li><span class="sign-name">שס״ז–שע״א</span> — עשיית העירוב שלא מדעת, קניין ומי נדרש להשתתף.</li>
+                    <li><span class="sign-name">שע״ב–שע״ט</span> — אילו חצרות יכולות לערב ודברים המשותפים לחצרות.</li>
+                    <li><span class="sign-name">ש״פ–שפ״א</span> — יסודות דיני ביטול רשות.</li>
+                    <li><span class="sign-name required">שפ״ב</span> — דיני ביטול רשות של גוי. <span class="required-chip">חובה</span></li>
+                    <li><span class="sign-name">שפ״ג–שפ״ה</span> — בעיות נוספות בביטול רשות של גוי.</li>
+                    <li><span class="sign-name">שפ״ו–שצ״ב</span> — שיתופי מבואות ודיני עירובין לעיר.</li>
+                    <li><span class="sign-name">שצ״ג–שצ״ד</span> — זמן ומקום הנחת העירוב.</li>
+                    <li><span class="sign-name">שצ״ה</span> — ברכת העירוב.</li>
+                  </ul>
+                </section>
+
+                <section class="sign-group">
+                  <h4>תחומין ועירובי תחומין — שצ״ו–תט״ז</h4>
+                  <ul class="full-sign-list">
+                    <li><span class="sign-name">שצ״ו</span> — ארבע אמות שיש לכל אדם.</li>
+                    <li><span class="sign-name">שצ״ז–שצ״ט</span> — אלפיים אמה ואופן מדידת התחום.</li>
+                    <li><span class="sign-name">ת׳–ת״ג</span> — ספקות בתחומין.</li>
+                    <li><span class="sign-name">ת״ד</span> — תחומין למעלה מעשרה טפחים.</li>
+                    <li><span class="sign-name">ת״ה–ת״ז</span> — יציאה מחוץ לתחום באיסור, בשוגג ובהיתר.</li>
+                    <li><span class="sign-name required">ת״ח</span> — הנחת עירוב תחומין. <span class="required-chip">חובה</span></li>
+                    <li><span class="sign-name">ת״ט–ת״י</span> — מקום נתינת העירוב ואפשרות לעירוב ללא מאכל.</li>
+                    <li><span class="sign-name">תי״א–תי״ב</span> — כיוון ההליכה.</li>
+                    <li><span class="sign-name">תי״ג</span> — עירוב לרבים.</li>
+                    <li><span class="sign-name">תי״ד</span> — עירוב לדעת.</li>
+                    <li><span class="sign-name">תט״ו</span> — עירוב לדבר מצווה.</li>
+                    <li><span class="sign-name">תט״ז</span> — עירוב ליום טוב ולשבת.</li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="screen" aria-labelledby="exam-title">
+        <div>
+          <p class="eyebrow">המיקוד למבחן</p>
+          <h2 class="section-title" id="exam-title">עשרת סימני החובה</h2>
+          <div class="exam-grid">
+            <article class="exam-card">
+              <h3>מהן רשויות השבת</h3>
+              <span class="simanim">שמ״ה, שס״ב</span>
+            </article>
+            <article class="exam-card">
+              <h3>מה אסור לעשות בין הרשויות</h3>
+              <span class="simanim">שמ״ו–שמ״ט, שנ״ח</span>
+            </article>
+            <article class="exam-card">
+              <h3>כיצד ניתן לערב בין הרשויות</h3>
+              <span class="simanim">שס״ו, שפ״ב</span>
+            </article>
+            <article class="exam-card">
+              <h3>כיצד ניתן לערב תחומין</h3>
+              <span class="simanim">ת״ח</span>
+            </article>
+            <p class="exam-note">הסימנים ש״א וש״ג–ש״ה הם נושא משלים, ואינם נכללים בעשרת סימני החובה.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" aria-labelledby="required-title">
+        <div>
+          <p class="eyebrow">עשרת סימני החובה — מקרוב</p>
+          <h2 class="section-title" id="required-title">מה לומדים בכל סימן?</h2>
+          <p class="download-note">לחיצה על כרטיס מורידה את קובץ הסוגיה המתאים.</p>
+          <a class="source-sheet-download" href="דפי מקורות/דפי מקורות - הרב אלישע אבינר.docx" download>
+            <span aria-hidden="true">▤</span>
+            <span>דפי מקורות — הרב אלישע אבינר</span>
+            <span aria-hidden="true">⇩</span>
+          </a>
+          <a class="visual-guide-link" href="פירוש חי עירובין.pdf" target="_blank" rel="noopener">
+            <span class="visual-guide-icon" aria-hidden="true">▧</span>
+            <div>
+              <h3>עזר חזותי — פירוש חי עירובין</h3>
+              <p>המחשות ותמונות עזר להבנת המבנים, הרשויות והמחיצות במסכת עירובין.</p>
+            </div>
+            <span class="open-cue" aria-hidden="true">↗</span>
+          </a>
+          <div class="primary-material-label">
+            <strong>סיכומי הסוגיות — הרב אפרים שרם</strong>
+            <span>חומר הלימוד המרכזי</span>
+          </div>
+          <div class="required-list">
+            <a class="required-item intro-item" href="סוגיות/א. מלאכת הוצאה.docx" download>
+              <span class="sign">מבוא</span>
+              <div>
+                <h3>מלאכת הוצאה ומאפייניה</h3>
+                <p>מקורות המלאכה, הגדרתה כ״מלאכה גרועה״ והיסודות המלווים את הסוגיות.</p>
+              </div>
+              <span class="download-cue" aria-hidden="true">⇩</span>
+            </a>
+            <a class="required-item" href="סוגיות/ב. רשויות  שבת.docx" download>
+              <span class="sign">שמ״ה</span>
+              <div>
+                <h3>ארבע רשויות שבת והגדרותיהן</h3>
+                <p>רשות היחיד, רשות הרבים, כרמלית ומקום פטור.</p>
+              </div>
+              <span class="download-cue" aria-hidden="true">⇩</span>
+            </a>
+            <a class="required-item" href="סוגיות/ג. מעבר בין רשויות.docx" download>
+              <span class="sign">שמ״ו</span>
+              <div>
+                <h3>העברה בין רשויות</h3>
+                <p>איסורי תורה ואיסורי דרבנן, ובכללם טלטול ארבע אמות ברשות הרבים.</p>
+              </div>
+              <span class="download-cue" aria-hidden="true">⇩</span>
+            </a>
+            <a class="required-item" href="סוגיות/ג. מעבר בין רשויות.docx" download>
+              <span class="sign">שמ״ז</span>
+              <div>
+                <h3>פעולת ההוצאה שנאסרה — עקירה והנחה</h3>
+                <p>מבנה מלאכת ההוצאה והאופנים שבהם מתחייבים מן התורה.</p>
+              </div>
+              <span class="download-cue" aria-hidden="true">⇩</span>
+            </a>
+            <a class="required-item" href="סוגיות/ג. מעבר בין רשויות.docx" download>
+              <span class="sign">שמ״ח</span>
+              <div>
+                <h3>עקירה והנחה — איסורי דרבנן</h3>
+                <p>ובכלל זה מי שהושיט בטעות את ידו ובה חפץ לרשות הרבים.</p>
+              </div>
+              <span class="download-cue" aria-hidden="true">⇩</span>
+            </a>
+            <a class="required-item" href="סוגיות/ד. טלטול ארבע אמות ברה''ר.docx" download>
+              <span class="sign">שמ״ט</span>
+              <div>
+                <h3>טלטול בארבע אמות ברשות הרבים</h3>
+                <p>גבולות הטלטול בתוך רשות הרבים עצמה.</p>
+              </div>
+              <span class="download-cue" aria-hidden="true">⇩</span>
+            </a>
+            <a class="required-item" href="סוגיות/ה. קרפף ודיניו.docx" download>
+              <span class="sign">שנ״ח</span>
+              <div>
+                <h3>חומרה ברשות היחיד — היקף לדירה</h3>
+                <p>הצורך שהרשות תהיה מוקפת לשם שימושי דירה.</p>
+              </div>
+              <span class="download-cue" aria-hidden="true">⇩</span>
+            </a>
+            <a class="required-item" href="סוגיות/ו. המחיצות ודיניהן.docx" download>
+              <span class="sign">שס״ב</span>
+              <div>
+                <h3>מחיצות המגדירות רשות היחיד</h3>
+                <p>הכללים שלפיהם מחיצה יוצרת ומגדירה את הרשות.</p>
+              </div>
+              <span class="download-cue" aria-hidden="true">⇩</span>
+            </a>
+            <a class="required-item" href="סוגיות/ז. עירוב חצרות.docx" download>
+              <span class="sign">שס״ו</span>
+              <div>
+                <h3>יצירת עירוב לבתים שבחצר</h3>
+                <p>עירוב חצרות המחבר את הדיירים לרשות משותפת אחת.</p>
+              </div>
+              <span class="download-cue" aria-hidden="true">⇩</span>
+            </a>
+            <a class="required-item" href="סוגיות/ח. מגורי גוי בחצר.docx" download>
+              <span class="sign">שפ״ב</span>
+              <div>
+                <h3>דיני ביטול רשות של גוי</h3>
+                <p>הדרך להתמודד עם רשותו של דייר גוי במקום העירוב.</p>
+              </div>
+              <span class="download-cue" aria-hidden="true">⇩</span>
+            </a>
+            <a class="required-item" href="סוגיות/ט. עירובי  תחומין.docx" download>
+              <span class="sign">ת״ח</span>
+              <div>
+                <h3>הנחת עירוב תחומין</h3>
+                <p>קביעת מקום השביתה שממנו נמדד תחום השבת.</p>
+              </div>
+              <span class="download-cue" aria-hidden="true">⇩</span>
+            </a>
+          </div>
+
+          <details class="rimon-materials">
+            <summary>חומרי העמקה — סיכומי הרב רימון</summary>
+            <div class="rimon-content">
+              <p class="rimon-intro">סיכומים משלימים להעמקה ולחזרה. לחיצה על שם הסיכום מורידה את הקובץ.</p>
+              <div class="rimon-groups">
+                <section class="rimon-group">
+                  <h4>מבוא למלאכת הוצאה</h4>
+                  <div class="rimon-files">
+                    <a class="rimon-file" href="הרב רימון/שבת1 - הוצאה מלאכה גרועה.doc" download>הוצאה — מלאכה גרועה</a>
+                  </div>
+                </section>
+
+                <section class="rimon-group">
+                  <h4>רשויות שבת</h4>
+                  <div class="rimon-files">
+                    <a class="rimon-file" href="הרב רימון/1 ארבע רשויות שבת.doc" download>ארבע רשויות שבת</a>
+                    <a class="rimon-file" href="הרב רימון/שבת13 - רשות היחיד.doc" download>רשות היחיד</a>
+                    <a class="rimon-file" href="הרב רימון/שבת14 - רשות הרבים.doc" download>רשות הרבים</a>
+                    <a class="rimon-file" href="הרב רימון/שבת15 - כרמלית.doc" download>כרמלית</a>
+                    <a class="rimon-file" href="הרב רימון/שבת16 - מקום פטור.doc" download>מקום פטור</a>
+                    <a class="rimon-file" href="הרב רימון/שבת7 - ד' על ד.doc" download>דין ד׳ על ד׳</a>
+                  </div>
+                </section>
+
+                <section class="rimon-group">
+                  <h4>הוצאה והעברה</h4>
+                  <div class="rimon-files">
+                    <a class="rimon-file" href="הרב רימון/2 דיני הוצאה והעברה.doc" download>דיני הוצאה והעברה</a>
+                    <a class="rimon-file" href="הרב רימון/שבת5 - ידו של אדם.doc" download>ידו של אדם</a>
+                    <a class="rimon-file" href="הרב רימון/שבת11 - מהלך כעומד.doc" download>מהלך כעומד</a>
+                    <a class="rimon-file" href="הרב רימון/שבת12 - העברת ד' אמות.doc" download>העברת ארבע אמות</a>
+                  </div>
+                </section>
+
+                <section class="rimon-group">
+                  <h4>מחיצות, היקף ותחומין</h4>
+                  <div class="rimon-files">
+                    <a class="rimon-file" href="הרב רימון/3 דיני המחיצה.doc" download>דיני המחיצה</a>
+                    <a class="rimon-file" href="הרב רימון/4 היקף לדירה.doc" download>היקף לדירה</a>
+                    <a class="rimon-file" href="הרב רימון/5 עירובי תחומין.doc" download>עירובי תחומין</a>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="screen" aria-labelledby="tests-title">
+        <div>
+          <p class="eyebrow">תרגול וחזרה</p>
+          <h2 class="section-title" id="tests-title">מאגר המבחנים</h2>
+          <div class="tests-layout">
+            <a class="topic-tests" href="מבחנים/שאלות מבחנים לפי נושאים.docx" download>
+              <span class="featured-label">מומלץ להתחיל כאן</span>
+              <span class="featured-icon" aria-hidden="true">☷</span>
+              <div>
+                <h3>שאלות מבחנים לפי נושאים</h3>
+                <p>תרגול ממוקד המאפשר לחזור על כל נושא בנפרד.</p>
+              </div>
+              <span class="download-cue" aria-hidden="true">⇩</span>
+            </a>
+
+            <div class="test-grid" aria-label="מבחני הרבנות להורדה">
+              <a class="test-file" href="מבחנים/טבת תשעד.pdf" download>
+                <strong>טבת תשע״ד</strong>
+                <span class="file-meta"><span>PDF</span><span>הורדה ⇩</span></span>
+              </a>
+              <a class="test-file" href="מבחנים/אדר תשעד.pdf" download>
+                <strong>אדר תשע״ד</strong>
+                <span class="file-meta"><span>PDF</span><span>הורדה ⇩</span></span>
+              </a>
+              <a class="test-file" href="מבחנים/תמוז תשעד.pdf" download>
+                <strong>תמוז תשע״ד</strong>
+                <span class="file-meta"><span>PDF</span><span>הורדה ⇩</span></span>
+              </a>
+              <a class="test-file" href="מבחנים/חשון תשעה.pdf" download>
+                <strong>חשוון תשע״ה</strong>
+                <span class="file-meta"><span>PDF</span><span>הורדה ⇩</span></span>
+              </a>
+              <a class="test-file" href="מבחנים/אב תשעה.pdf" download>
+                <strong>אב תשע״ה</strong>
+                <span class="file-meta"><span>PDF</span><span>הורדה ⇩</span></span>
+              </a>
+              <a class="test-file" href="מבחנים/תשרי תשעו.pdf" download>
+                <strong>תשרי תשע״ו</strong>
+                <span class="file-meta"><span>PDF</span><span>הורדה ⇩</span></span>
+              </a>
+              <a class="test-file" href="מבחנים/ניסן תשעו.pdf" download>
+                <strong>ניסן תשע״ו</strong>
+                <span class="file-meta"><span>PDF</span><span>הורדה ⇩</span></span>
+              </a>
+              <a class="test-file" href="מבחנים/ניסן תשעז.pdf" download>
+                <strong>ניסן תשע״ז</strong>
+                <span class="file-meta"><span>PDF</span><span>הורדה ⇩</span></span>
+              </a>
+              <a class="test-file" href="מבחנים/אב תשעז.pdf" download>
+                <strong>אב תשע״ז</strong>
+                <span class="file-meta"><span>PDF</span><span>הורדה ⇩</span></span>
+              </a>
+              <a class="test-file" href="מבחנים/אב תשעט.pdf" download>
+                <strong>אב תשע״ט</strong>
+                <span class="file-meta"><span>PDF</span><span>הורדה ⇩</span></span>
+              </a>
+            </div>
+
+            <a class="short-summary" href="מבחנים/סיכום קצר של החומר כולל שאלות.docx" download>
+              <span class="summary-icon" aria-hidden="true">≡</span>
+              <div>
+                <h3>סיכום קצר של החומר כולל שאלות</h3>
+                <p>קובץ אחד ובו סיכום קצר של כל החומר; בסיום כל נושא מופיעות שאלות ממבחני הרבנות.</p>
+              </div>
+              <span class="download-cue" aria-hidden="true">⇩</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" aria-labelledby="closing-title">
+        <div class="closing-content">
+          <p class="eyebrow">סוף המסע — ותחילת ההצלחה</p>
+          <h2 class="closing-blessing" id="closing-title">בהצלחה בלימוד, בחזרה ובמבחן</h2>
+          <p class="closing-signature">הרב אפרים שרם</p>
+          <p class="closing-invite">רוצים לקבל עוד סדנאות וחומרי עזר למבחנים בהלכה?<br><strong>פנו אליי!</strong></p>
+          <p class="contact-phone">053-622-8498</p>
+          <a class="whatsapp-button" href="https://wa.me/972536228498" target="_blank" rel="noopener" aria-label="שליחת הודעת WhatsApp לרב אפרים שרם">
+            <span class="whatsapp-icon" aria-hidden="true">☎</span>
+            <span>שלחו לי הודעה ב־WhatsApp</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <button class="nav-button primary" id="next" type="button">הבא <span aria-hidden="true">←</span></button>
+      <div class="progress" aria-label="ניווט בין שלבי המצגת"></div>
+      <button class="nav-button back" id="back" type="button" disabled><span aria-hidden="true">→</span> הקודם</button>
+    </footer>
+  </div>
+
+  <script>
+    const screens = [...document.querySelectorAll('.screen')];
+    const progress = document.querySelector('.progress');
+    const nextButton = document.querySelector('#next');
+    const backButton = document.querySelector('#back');
+    const stepNumber = document.querySelector('#current-step');
+    let current = 0;
+
+    screens.forEach((_, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dot';
+      dot.setAttribute('aria-label', `מעבר לשלב ${index + 1}`);
+      dot.addEventListener('click', () => show(index));
+      progress.append(dot);
+    });
+
+    const dots = [...progress.children];
+
+    function show(index) {
+      current = Math.max(0, Math.min(index, screens.length - 1));
+      screens.forEach((screen, i) => {
+        const isActive = i === current;
+        screen.classList.toggle('active', isActive);
+        screen.setAttribute('aria-hidden', String(!isActive));
+      });
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+      backButton.disabled = current === 0;
+      nextButton.innerHTML = current === screens.length - 1
+        ? 'להתחלה <span aria-hidden="true">↺</span>'
+        : 'הבא <span aria-hidden="true">←</span>';
+      stepNumber.textContent = current + 1;
+    }
+
+    nextButton.addEventListener('click', () => show(current === screens.length - 1 ? 0 : current + 1));
+    backButton.addEventListener('click', () => show(current - 1));
+    document.querySelectorAll('[data-go]').forEach((button) => {
+      button.addEventListener('click', () => show(Number(button.dataset.go)));
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(current + 1);
+      if (event.key === 'ArrowRight') show(current - 1);
+    });
+
+    show(0);
+  </script>
+</body>
+</html>
